@@ -1,0 +1,22 @@
+digraph G { rankdir=LR; fontname="DejaVu Sans"; node[fontname="DejaVu Sans",fontsize=12]; edge[fontname="DejaVu Sans",fontsize=10,arrowhead=none];
+ Client[label="Клієнт",shape=box,style=filled,fillcolor="#E8F1FB"];
+ Rec[label="Приймальник",shape=box,style=filled,fillcolor="#E8F1FB"];
+ Ex[label="Виконавець",shape=box,style=filled,fillcolor="#E8F1FB"];
+ subgraph cluster_s { label="Вебсистема обліку та керування заявками"; style=rounded; fontsize=14;
+  u1[label="Зареєструватися\nта увійти",shape=ellipse];
+  u2[label="Створити заявку",shape=ellipse];
+  u3[label="Переглянути власні\nзаявки та історію",shape=ellipse];
+  u4[label="Погодити або відхилити\nперелік робіт",shape=ellipse];
+  u5[label="Переглянути всі заявки,\nпошук і фільтрація",shape=ellipse];
+  u6[label="Призначити або змінити\nвиконавця",shape=ellipse];
+  u7[label="Переглянути призначені\nзаявки",shape=ellipse];
+  u8[label="Внести діагностику\nі сформувати роботи",shape=ellipse];
+  u9[label="Внести результат\nі завершити заявку",shape=ellipse];
+  u10[label="Зберегти зміни заявки",shape=ellipse];
+  u11[label="Обробити конфлікт версій",shape=ellipse,style=dashed];
+ }
+ Client->u1;Client->u2;Client->u3;Client->u4;
+ Rec->u2;Rec->u5;Rec->u6;Rec->u10;
+ Ex->u7;Ex->u8;Ex->u9;Ex->u10;
+ u11->u10[arrowhead=open,style=dashed,label="«extend»"];
+}

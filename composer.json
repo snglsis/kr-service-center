@@ -1,9 +1,13 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "student/kr-service-center",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "Вебсистема обліку та керування заявками сервісного центру (курсова робота, варіант 7)",
+    "keywords": [
+        "laravel",
+        "service-center",
+        "optimistic-locking"
+    ],
     "license": "MIT",
     "require": {
         "php": "^8.2",

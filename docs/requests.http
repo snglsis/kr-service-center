@@ -1,0 +1,21 @@
+### Відтворюваний контракт використання (VS Code REST Client). Застосунок серверний (HTML), кожна дія — форма POST із токеном CSRF.
+### Нижче — каталог маршрутів (підрозділ 3.8). Для проби в браузері достатньо UI; для скриптів використовуйте cookie-сеанс.
+
+GET    {{base}}/login
+POST   {{base}}/login                      # email, password, _token
+GET    {{base}}/requests?q=&status=&priority=&executor_id=
+GET    {{base}}/requests/create
+POST   {{base}}/requests                   # equipment_id | (type, brand, model), fault_description, priority, [client_id]
+GET    {{base}}/requests/{id}
+PATCH  {{base}}/requests/{id}              # _method=PATCH, version, fault_description, priority  -> 409 при застарілій версії
+POST   {{base}}/requests/{id}/assign       # version, executor_id
+POST   {{base}}/requests/{id}/diagnosis/start      # version
+POST   {{base}}/requests/{id}/diagnosis            # version, description, recommendation
+POST   {{base}}/requests/{id}/works                # version, work_type_id, quantity, [unit_price], [description]
+POST   {{base}}/requests/{id}/submit               # version
+POST   {{base}}/requests/{id}/works/approve        # version (лише клієнт-власник)
+POST   {{base}}/requests/{id}/works/decline        # version
+POST   {{base}}/requests/{id}/start-work           # version
+POST   {{base}}/requests/{id}/execution-result     # version, result_description, notes
+POST   {{base}}/requests/{id}/complete             # version
+GET    {{base}}/health                              # {"status":"ok"} або 503

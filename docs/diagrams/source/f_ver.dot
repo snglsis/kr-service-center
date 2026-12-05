@@ -1,0 +1,14 @@
+digraph G { rankdir=TB; fontname="DejaVu Sans"; node[fontname="DejaVu Sans",fontsize=12,shape=box,style="rounded,filled",fillcolor="#F4F8FD"]; edge[fontname="DejaVu Sans",fontsize=11];
+ a[label="Початок",shape=box,style="rounded,filled",fillcolor="#DDDDDD"];
+ b[label="Працівник відкриває форму;\nсервер передає version = V у прихованому полі"];
+ c[label="Працівник надсилає зміни\n(дані + version = V)"];
+ d[label="Сервер: сеанс, CSRF, політика доступу,\nвалідація, допустимість переходу"];
+ e[label="Транзакція:\nUPDATE … SET version = version + 1\nWHERE id = ? AND version = V [AND status = старий]",shape=box];
+ f[label="Змінено\nрівно 1 рядок?",shape=diamond,style=filled,fillcolor="#FFF6E0"];
+ g[label="Записати історію (за потреби)\nCOMMIT"];
+ h[label="Відповідь успіху:\nперенаправлення, нова версія V+1",fillcolor="#E5F4E4"];
+ i[label="ROLLBACK; дані не змінено"];
+ j[label="HTTP 409 Conflict:\nсторінка конфлікту + «Завантажити актуальні дані»",fillcolor="#FBEBEB"];
+ k[label="Кінець",style="rounded,filled",fillcolor="#DDDDDD"];
+ a->b->c->d->e->f; f->g[label="Так"]; g->h->k; f->i[label="Ні (0 рядків)"]; i->j->k;
+}

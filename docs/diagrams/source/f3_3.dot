@@ -1,0 +1,11 @@
+digraph G { rankdir=LR; fontname="DejaVu Sans"; node[fontname="DejaVu Sans",fontsize=11,shape=box,style="rounded,filled",fillcolor="#F4F8FD"]; edge[fontname="DejaVu Sans",fontsize=10];
+ login[label="UI-01\nВхід"];reg[label="UI-02\nРеєстрація"];
+ cab[label="UI-03 Мої заявки (клієнт)"];panel[label="UI-06 Панель приймальника"];tasks[label="UI-08 Мої завдання (виконавець)"];
+ newr[label="UI-04\nНова заявка"];card[label="UI-05\nКартка заявки"];
+ asg[label="UI-07\nПризначення виконавця"];dg[label="UI-09\nДіагностика та роботи"];ap[label="UI-10\nРішення за роботами"];res[label="UI-11\nРезультат ремонту"];cf[label="UI-12\nКонфлікт версій",fillcolor="#FBEBEB"];
+ login->reg[dir=both];login->cab[label="клієнт"];login->panel[label="приймальник"];login->tasks[label="виконавець"];
+ cab->newr;panel->newr;cab->card;panel->card;tasks->card;
+ card->asg[label="приймальник"];card->dg[label="виконавець"];card->ap[label="клієнт"];card->res[label="виконавець"];
+ asg->cf[style=dashed,label="застаріла версія"];dg->cf[style=dashed];res->cf[style=dashed];ap->cf[style=dashed];
+ cf->card[label="завантажити\nактуальні дані"];
+}

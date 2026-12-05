@@ -22,3 +22,9 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+/vendor
+/node_modules
+/coverage
+*.cache
+test-report.txt
+code-metrics.md

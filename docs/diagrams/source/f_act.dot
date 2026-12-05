@@ -1,0 +1,19 @@
+digraph G { rankdir=TB; fontname="DejaVu Sans"; node[fontname="DejaVu Sans",fontsize=12,shape=box,style="rounded,filled",fillcolor="#F4F8FD"]; edge[fontname="DejaVu Sans",fontsize=11];
+ s[label="",shape=circle,width=0.2,style=filled,fillcolor=black];
+ a[label="Клієнт/приймальник створює заявку"];c1[label="Дані коректні?",shape=diamond,fillcolor="#FFF6E0"];
+ er[label="Показати помилки"];
+ b[label="Зберегти заявку (статус «Нова») та історію"];
+ c[label="Приймальник призначає виконавця"];
+ d[label="Виконавець розпочинає діагностику"];
+ e[label="Діагноз і перелік робіт; розрахунок вартості"];
+ f[label="Статус «Очікує погодження»"];
+ c2[label="Клієнт погоджує?",shape=diamond,fillcolor="#FFF6E0"];
+ x[label="Статус «Відхилена»",fillcolor="#FBEBEB"];
+ g[label="Статус «Погоджена» → «У роботі»; ремонт"];
+ h[label="Виконавець вносить результат"];
+ c3[label="Є результат і всі роботи\nпогоджені?",shape=diamond,fillcolor="#FFF6E0"];
+ m[label="Показати причину відмови"];
+ z[label="Статус «Завершена»; запис історії",fillcolor="#E5F4E4"];
+ e1[label="",shape=doublecircle,width=0.2,style=filled,fillcolor=black];
+ s->a->c1; c1->er[label="Ні"]; er->a; c1->b[label="Так"]; b->c->d->e->f->c2; c2->x[label="Ні"]; x->e1; c2->g[label="Так"]; g->h->c3; c3->m[label="Ні"]; m->h; c3->z[label="Так"]; z->e1;
+}

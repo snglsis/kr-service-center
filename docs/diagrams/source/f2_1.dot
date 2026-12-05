@@ -1,0 +1,16 @@
+digraph G { rankdir=TB; nodesep=0.5; ranksep=0.55; fontname="DejaVu Sans"; node[fontname="DejaVu Sans",fontsize=12,shape=box,style="rounded,filled",fillcolor="#F4F8FD"]; edge[fontname="DejaVu Sans",fontsize=10];
+ s0[shape=circle,label="",width=0.2,style=filled,fillcolor=black];
+ N[label="Нова"];A[label="Призначена"];D[label="Діагностика"];W[label="Очікує\nпогодження"];P[label="Погоджена"];R[label="У роботі"];
+ C[label="Завершена",fillcolor="#E5F4E4"];X[label="Відхилена",fillcolor="#FBEBEB"];
+ e1[shape=doublecircle,label="",width=0.2,style=filled,fillcolor=black];e2[shape=doublecircle,label="",width=0.2,style=filled,fillcolor=black];
+ s0->N[label="T1 створення\n(клієнт, приймальник)"];
+ N->A[label="T2 призначення\n(приймальник)"];
+ A->D[label="T3 початок діагностики\n(виконавець)"];
+ D->W[label="T4 є діагноз і ≥1 робота"];
+ W->P[label="T5 «Погодити»\n(клієнт)"];
+ W->X[label="T6 «Відхилити»\n(клієнт)"];
+ P->R[label="T7 початок ремонту"];
+ R->W[label="T8 нова робота\nпотребує рішення",constraint=false];
+ R->C[label="T9 є результат,\nроботи погоджені"];
+ C->e1;X->e2;
+}

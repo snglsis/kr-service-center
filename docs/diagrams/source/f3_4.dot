@@ -1,0 +1,15 @@
+digraph G { rankdir=TB; fontname="DejaVu Sans"; node[fontname="DejaVu Sans",fontsize=12,shape=box,style="rounded,filled",fillcolor="#F4F8FD"]; edge[fontname="DejaVu Sans",fontsize=10];
+ subgraph cluster_u{label="Користувачі";style=dashed;Cl[label="Клієнт"];Re[label="Приймальник"];Ex[label="Виконавець"];}
+ B[label="Веббраузер\n(HTML-форми, сторінки)"];
+ subgraph cluster_w{label="Вебзастосунок (Laravel, модульний моноліт)";style=rounded;
+  M[label="Маршрути та проміжні обробники\n(автентифікація, CSRF, ролі)"];
+  C[label="Контролери та FormRequest\n(валідація)"];
+  S[label="Сервіси бізнес-правил\nRequestService · AssignmentService · DiagnosisService\nApprovalService · CompletionService · RequestStateService"];
+  P[label="Політики доступу\nServiceRequestPolicy"];
+  O[label="Моделі Eloquent ORM"];
+ }
+ DB[label="MySQL / MariaDB\n9 таблиць, обмеження, історія",shape=cylinder,fillcolor="#FFF6E0"];
+ Cl->B;Re->B;Ex->B;
+ B->M[label="HTTPS: запит / відповідь HTML"];
+ M->C;C->P[label="перевірка права"];C->S;S->O;O->DB[label="SQL, параметризовані запити"];
+}

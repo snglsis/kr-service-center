@@ -1,0 +1,21 @@
+sequenceDiagram
+    autonumber
+    actor A as Працівник А
+    actor B as Працівник Б
+    participant S as Вебзастосунок
+    participant DB as База даних
+    A->>S: GET /requests/{id}
+    S->>DB: SELECT
+    DB-->>S: дані, version=3
+    S-->>A: форма (version=3)
+    B->>S: GET /requests/{id}
+    S-->>B: форма (version=3)
+    A->>S: PATCH, version=3
+    S->>DB: UPDATE ... WHERE version=3
+    DB-->>S: змінено 1 рядок (version=4)
+    S-->>A: успіх, перенаправлення
+    B->>S: PATCH, version=3
+    S->>DB: UPDATE ... WHERE version=3
+    DB-->>S: змінено 0 рядків
+    S->>DB: ROLLBACK
+    S-->>B: 409 Conflict: сторінка конфлікту, актуальні дані

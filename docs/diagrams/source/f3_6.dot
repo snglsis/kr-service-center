@@ -1,0 +1,8 @@
+digraph G { rankdir=TB; fontname="DejaVu Sans"; node[fontname="DejaVu Sans",fontsize=12,shape=box,style="rounded,filled",fillcolor="#F4F8FD"]; edge[fontname="DejaVu Sans",fontsize=10];
+ subgraph cluster_d{label="«device» Пристрій користувача";style=rounded;br[label="«executionEnvironment»\nВеббраузер"];}
+ subgraph cluster_n{label="«node» Навчальний сервер / комп’ютер автора";style=rounded;
+  ws[label="«executionEnvironment»\nВебсервер + PHP\nвебзастосунок Laravel, .env"];
+  db[label="«executionEnvironment»\nMySQL / MariaDB\nсхема, обмеження, дані",shape=cylinder,fillcolor="#FFF6E0"];}
+ br->ws[label="HTTPS (80/443)"];
+ ws->db[label="локальне з’єднання (3306, лише localhost)"];
+}

@@ -1,0 +1,24 @@
+sequenceDiagram
+    autonumber
+    actor K as Клієнт
+    actor P as Приймальник
+    actor V as Виконавець
+    participant S as Вебзастосунок
+    participant DB as База даних
+    K->>S: POST /requests (обладнання, опис)
+    S->>DB: INSERT заявка (Нова, version=1) + історія
+    S-->>K: Перенаправлення на картку
+    P->>S: POST /requests/{id}/assign
+    S->>DB: assignments + UPDATE status=Призначена, version+1 + історія
+    V->>S: POST diagnosis/start, diagnosis, works, submit
+    S->>DB: diagnoses, request_works, estimated_cost, status=Очікує погодження
+    K->>S: POST works/approve
+    S->>DB: approval_status=APPROVED, status=Погоджена + історія
+    V->>S: POST start-work, execution-result
+    S->>DB: status=У роботі, execution_results
+    V->>S: POST /requests/{id}/complete (version)
+    S->>DB: BEGIN, перевірка результату й робіт
+    S->>DB: UPDATE ... WHERE version=? AND status=У роботі
+    DB-->>S: змінено 1 рядок
+    S->>DB: INSERT історія, COMMIT
+    S-->>V: Статус «Завершена», final_cost

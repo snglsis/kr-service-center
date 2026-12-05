@@ -1,0 +1,40 @@
+classDiagram
+    direction LR
+    class RequestController {
+      +index()
+      +store(CreateRequestData)
+      +show(ServiceRequest)
+      +update(ServiceRequest)
+      +complete(ServiceRequest)
+    }
+    class ServiceRequestPolicy {
+      +view(User, ServiceRequest) bool
+      +update(User, ServiceRequest) bool
+      +approve(User, ServiceRequest) bool
+      +complete(User, ServiceRequest) bool
+    }
+    class RequestService { +create() +updateInitialData() +search() }
+    class AssignmentService { +assign() (призначення і перепризначення) }
+    class DiagnosisService { +start() +saveDiagnosis() +addWork() +submitForApproval() +startWork() }
+    class ApprovalService { +approve() +decline() }
+    class CompletionService { +saveResult() +assertCanComplete() +complete() }
+    class RequestStateService { +transition(request,to,version,actor,comment,extra) +bump(request,version,fields) }
+    class StatusTransitionGuard { +assertAllowed(from,to) }
+    class StatusHistoryRecorder { +record() }
+    class ServiceRequest
+    class User
+    RequestController --> ServiceRequestPolicy : авторизація
+    RequestController --> RequestService
+    RequestController --> AssignmentService
+    RequestController --> DiagnosisService
+    RequestController --> ApprovalService
+    RequestController --> CompletionService
+    AssignmentService --> RequestStateService
+    DiagnosisService --> RequestStateService
+    ApprovalService --> RequestStateService
+    CompletionService --> RequestStateService
+    RequestService --> RequestStateService
+    RequestStateService --> StatusTransitionGuard
+    RequestStateService --> StatusHistoryRecorder
+    RequestStateService --> ServiceRequest
+    ServiceRequest "*" --> "1" User : client
