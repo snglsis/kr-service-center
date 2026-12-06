@@ -30,10 +30,21 @@ Seeder створює 33 заявки в усіх статусах через т
 
 ## Структура
 `app/Services` — бізнес-правила (`StatusTransitionGuard`, `RequestStateService`, `RequestService`, `AssignmentService`, `DiagnosisService`, `ApprovalService`, `CompletionService`, `StatusHistoryRecorder`);
+
 `app/Policies` — права доступу (404 для чужого об’єкта, 403 для забороненої дії, 409 для конфлікту версій);
-`app/Support` — `Money` (цілі копійки), `Status`; `app/Exceptions` — винятки предметної області;
-`app/Http` — контролери й `FormRequest`; `database/` — міграції, фабрики, seeder; `resources/views` — Blade;
-`tests/Unit`, `tests/Feature` — перевірки; `tests/Load/k6-requests-list.js` — навантажувальний сценарій;
+
+`app/Support` — `Money` (цілі копійки), `Status`;
+
+`app/Exceptions` — винятки предметної області;
+
+`app/Http` — контролери й `FormRequest`; 
+
+`database/` — міграції, фабрики, seeder; `resources/views` — Blade;
+
+`tests/Unit`, `tests/Feature` — перевірки;
+
+`tests/Load/k6-requests-list.js` — навантажувальний сценарій;
+
 `docs/` — діаграми (`docs/diagrams`, вихідні тексти в `source/`), макети (`docs/mockups`), контракт маршрутів (`docs/requests.http`), докази (`docs/EVIDENCE.md`).
 
 ## Докази для звіту
