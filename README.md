@@ -10,7 +10,7 @@ PHP ≥ 8.2 (розширення mbstring, xml, pdo_mysql), Composer 2, MySQL 8
 ```bash
 git clone <адреса-вашого-репозиторію> kr-service && cd kr-service
 composer install
-cp .env.example .env          # вкажіть DB_USERNAME / DB_PASSWORD; секрети в репозиторій не потрапляють
+cp .env.example .env         
 php artisan key:generate
 # створіть порожню базу kr_service (utf8mb4), потім:
 php artisan migrate --seed
